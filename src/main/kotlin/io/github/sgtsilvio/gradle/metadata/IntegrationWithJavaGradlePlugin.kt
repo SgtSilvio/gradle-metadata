@@ -10,8 +10,8 @@ internal fun setGradlePluginMetadata(project: Project, metadata: MetadataExtensi
     gradlePluginExtension.vcsUrl.convention(metadata.scm.provider.flatMap { it.url })
     project.afterEvaluate {
         gradlePluginExtension.plugins.configureEach {
-            if (displayName == null) displayName = metadata.readableName.get()
-            if (description == null) description = metadata.description.get()
+            if (displayName == null) displayName = metadata.readableName.orNull
+            if (description == null) description = metadata.description.orNull
         }
     }
 }
