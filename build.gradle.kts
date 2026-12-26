@@ -13,6 +13,7 @@ plugins {
 group = "io.github.sgtsilvio.gradle"
 
 metadata {
+    moduleName = "$group.metadata"
     readableName = "Metadata Gradle Plugin"
     description = "Gradle plugin to ease defining project metadata (urls, license, scm)"
     license {
@@ -31,6 +32,7 @@ metadata {
 
 kotlin {
     jvmToolchain(25)
+    compilerOptions.moduleName = metadata.moduleName
 }
 
 tasks.compileKotlin {
@@ -58,8 +60,8 @@ dependencies {
 gradlePlugin {
     plugins {
         create("metadata") {
-            id = "$group.$name"
-            implementationClass = "$group.$name.MetadataPlugin"
+            id = metadata.moduleName.get()
+            implementationClass = "${metadata.moduleName.get()}.MetadataPlugin"
             tags = listOf("metadata", "pom", "meta-inf")
             compatibility {
                 features {
