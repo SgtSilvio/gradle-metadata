@@ -27,6 +27,9 @@ class MetadataPlugin : Plugin<Project> {
         project.plugins.withId("org.gradle.java-gradle-plugin") {
             setGradlePluginMetadata(project, metadata)
         }
+        project.plugins.withId("org.jetbrains.kotlin.jvm") {
+            setKotlinMetadata(project, metadata)
+        }
     }
 }
 
