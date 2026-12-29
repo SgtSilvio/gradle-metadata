@@ -10,7 +10,7 @@ import java.io.File
 /**
  * @author Silvio Giebl
  */
-internal class MavenPublishInteroperabilityTest {
+internal class IntegrationWithMavenPublishTest {
 
     @TempDir
     private lateinit var projectDir: File

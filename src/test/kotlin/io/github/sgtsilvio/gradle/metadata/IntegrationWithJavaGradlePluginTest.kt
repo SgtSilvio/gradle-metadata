@@ -11,7 +11,7 @@ import java.util.Properties
 /**
  * @author Silvio Giebl
  */
-internal class GradlePluginDevelopmentInteroperabilityTest {
+internal class IntegrationWithJavaGradlePluginTest {
 
     @Test
     fun test(@TempDir projectDir: File) {
