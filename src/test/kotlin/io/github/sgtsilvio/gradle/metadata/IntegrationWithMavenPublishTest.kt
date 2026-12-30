@@ -75,7 +75,7 @@ internal class IntegrationWithMavenPublishTest {
         test(
             """
             metadata {
-                readableName.set("Test")
+                readableName = "Test"
             }
             """.trimIndent(),
             """
@@ -89,7 +89,7 @@ internal class IntegrationWithMavenPublishTest {
         test(
             """
             metadata {
-                url.set("www.example.com/test")
+                url = "www.example.com/test"
             }
             """.trimIndent(),
             """
@@ -104,7 +104,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 organization {
-                    name.set("Example Org")
+                    name = "Example Org"
                 }
             }
             """.trimIndent(),
@@ -122,7 +122,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 organization {
-                    url.set("www.example.com")
+                    url = "www.example.com"
                 }
             }
             """.trimIndent(),
@@ -140,7 +140,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 license {
-                    shortName.set("Apache-2.0")
+                    shortName = "Apache-2.0"
                 }
             }
             """.trimIndent(),
@@ -160,7 +160,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 license {
-                    url.set("https://spdx.org/licenses/Apache-2.0.html")
+                    url = "https://spdx.org/licenses/Apache-2.0.html"
                 }
             }
             """.trimIndent(),
@@ -222,7 +222,7 @@ internal class IntegrationWithMavenPublishTest {
             metadata {
                 developers {
                     register("jdoe") {
-                        fullName.set("John Doe")
+                        fullName = "John Doe"
                     }
                 }
             }
@@ -245,7 +245,7 @@ internal class IntegrationWithMavenPublishTest {
             metadata {
                 developers {
                     register("jdoe") {
-                        email.set("john.doe@example.com")
+                        email = "john.doe@example.com"
                     }
                 }
             }
@@ -268,12 +268,12 @@ internal class IntegrationWithMavenPublishTest {
             metadata {
                 developers {
                     register("jdoe1") {
-                        fullName.set("John Doe1")
-                        email.set("john.doe1@example.com")
+                        fullName = "John Doe1"
+                        email = "john.doe1@example.com"
                     }
                     register("jdoe2") {
-                        fullName.set("John Doe2")
-                        email.set("john.doe2@example.com")
+                        fullName = "John Doe2"
+                        email = "john.doe2@example.com"
                     }
                 }
             }
@@ -301,7 +301,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 scm {
-                    url.set("https://github.com/example/test.git")
+                    url = "https://github.com/example/test.git"
                 }
             }
             """.trimIndent(),
@@ -319,7 +319,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 scm {
-                    connection.set("scm:git:https://github.com/example/test.git")
+                    connection = "scm:git:https://github.com/example/test.git"
                 }
             }
             """.trimIndent(),
@@ -337,7 +337,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 scm {
-                    developerConnection.set("scm:git:https://github.com/example/test.git")
+                    developerConnection = "scm:git:https://github.com/example/test.git"
                 }
             }
             """.trimIndent(),
@@ -355,7 +355,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 issueManagement {
-                    system.set("GitHub Issues")
+                    system = "GitHub Issues"
                 }
             }
             """.trimIndent(),
@@ -373,7 +373,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 issueManagement {
-                    url.set("https://github.com/example/test/issues")
+                    url = "https://github.com/example/test/issues"
                 }
             }
             """.trimIndent(),
@@ -410,8 +410,8 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 github {
-                    org.set("example-custom")
-                    repo.set("test-custom")
+                    org = "example-custom"
+                    repo = "test-custom"
                 }
             }
             """.trimIndent(),
@@ -431,7 +431,7 @@ internal class IntegrationWithMavenPublishTest {
         test(
             """
             metadata {
-                url.set("www.example.com/test")
+                url = "www.example.com/test"
                 github {}
             }
             """.trimIndent(),
@@ -452,9 +452,9 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 scm {
-                    url.set("https://github-custom.com/example/test.git")
-                    connection.set("scm:git:https://github-custom.com/example/test.git")
-                    developerConnection.set("scm:git:https://github-custom.com/example/test.git")
+                    url = "https://github-custom.com/example/test.git"
+                    connection = "scm:git:https://github-custom.com/example/test.git"
+                    developerConnection = "scm:git:https://github-custom.com/example/test.git"
                 }
                 github {}
             }
@@ -501,8 +501,8 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 issueManagement {
-                    system.set("GitHub Custom Issues")
-                    url.set("https://github-custom.com/example/test/issues")
+                    system = "GitHub Custom Issues"
+                    url = "https://github-custom.com/example/test/issues"
                 }
                 github {
                     issues()
@@ -528,21 +528,21 @@ internal class IntegrationWithMavenPublishTest {
     fun whenAllPropertiesSet_thenAllPropertiesInPom() {
         test(
             """
-            description = "Test is a generic library provided by Example Org"
             metadata {
-                readableName.set("Test")
-                url.set("www.example.com/test")
+                readableName = "Test"
+                description = "Test is a generic library provided by Example Org"
+                url = "www.example.com/test"
                 organization {
-                    name.set("Example Org")
-                    url.set("www.example.com")
+                    name = "Example Org"
+                    url = "www.example.com"
                 }
                 license {
                     apache2()
                 }
                 developers {
                     register("jdoe") {
-                        fullName.set("John Doe")
-                        email.set("john.doe@example.com")
+                        fullName = "John Doe"
+                        email = "john.doe@example.com"
                     }
                 }
                 github {

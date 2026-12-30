@@ -29,23 +29,23 @@ internal class ConfigurationCacheTest {
             }
             group = "com.example"
             version = "1.2.3"
-            description = "Test is a generic library provided by Example Org"
             metadata {
-                moduleName.set("com.example.test")
-                readableName.set("Test")
-                url.set("www.example.com/test")
-                docUrl.set("docs.example.com/test")
+                moduleName = "com.example.test"
+                readableName = "Test"
+                description = "Test is a generic library provided by Example Org"
+                url = "www.example.com/test"
+                docUrl = "docs.example.com/test"
                 organization {
-                    name.set("Example Org")
-                    url.set("www.example.com")
+                    name = "Example Org"
+                    url = "www.example.com"
                 }
                 license {
                     apache2()
                 }
                 developers {
                     register("jdoe") {
-                        fullName.set("John Doe")
-                        email.set("john.doe@example.com")
+                        fullName = "John Doe"
+                        email = "john.doe@example.com"
                     }
                 }
                 github {

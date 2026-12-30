@@ -29,10 +29,10 @@ internal class IntegrationWithJavaGradlePluginTest {
             }
             group = "com.example"
             version = "1.2.3"
-            description = "Test is a generic gradle plugin provided by Example Org"
             metadata {
-                readableName.set("Test")
-                url.set("www.example.com/test")
+                readableName = "Test"
+                description = "Test is a generic gradle plugin provided by Example Org"
+                url = "www.example.com/test"
                 github {}
             }
             gradlePlugin {

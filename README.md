@@ -22,23 +22,23 @@ plugins {
 }
 
 metadata {
-    moduleName.set("org.example.library")
-    readableName.set("Example library")
+    moduleName = "org.example.library"
+    readableName = "Example library"
     license {
         apache2()
     }
     organization {
-        name.set("Example Org")
-        url.set("https://www.example.org")
+        name = "Example Org"
+        url = "https://www.example.org"
     }
     developers {
         register("jdoe") {
-            fullName.set("John Doe")
-            email.set("john.doe@example.org")
+            fullName = "John Doe"
+            email = "john.doe@example.org"
         }
     }
     github {
-        org.set("example")
+        org = "example"
         pages()
         issues()
     }
