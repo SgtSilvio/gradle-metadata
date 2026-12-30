@@ -45,7 +45,7 @@ internal abstract class MetadataExtensionImpl @Inject constructor(
         url.convention(github.provider.flatMap { it.url })
         docUrl.convention(github.provider.flatMap { it.pagesUrl })
         scm.whenPresent {
-            url.convention(github.provider.flatMap { it.vcsUrl })
+            url.convention(github.provider.flatMap { it.url })
             connection.convention(github.provider.flatMap { it.vcsUrl.map { url -> "scm:git:$url" } })
             developerConnection.convention(github.provider.flatMap { it.vcsUrl.map { url -> "scm:git:$url" } })
         }

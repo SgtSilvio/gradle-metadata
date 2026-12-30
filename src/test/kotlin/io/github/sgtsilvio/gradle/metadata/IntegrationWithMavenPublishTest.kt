@@ -322,13 +322,13 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 scm {
-                    url = "https://github.com/example/test.git"
+                    url = "https://github.com/example/test"
                 }
             }
             """.trimIndent(),
             """
             <scm>
-              <url>https://github.com/example/test.git</url>
+              <url>https://github.com/example/test</url>
             </scm>
             """.trimIndent(),
         )
@@ -419,7 +419,7 @@ internal class IntegrationWithMavenPublishTest {
             <scm>
               <connection>scm:git:https://github.com/example/test.git</connection>
               <developerConnection>scm:git:https://github.com/example/test.git</developerConnection>
-              <url>https://github.com/example/test.git</url>
+              <url>https://github.com/example/test</url>
             </scm>
             """.trimIndent(),
         )
@@ -441,7 +441,7 @@ internal class IntegrationWithMavenPublishTest {
             <scm>
               <connection>scm:git:https://github.com/example-custom/test-custom.git</connection>
               <developerConnection>scm:git:https://github.com/example-custom/test-custom.git</developerConnection>
-              <url>https://github.com/example-custom/test-custom.git</url>
+              <url>https://github.com/example-custom/test-custom</url>
             </scm>
             """.trimIndent(),
         )
@@ -461,7 +461,7 @@ internal class IntegrationWithMavenPublishTest {
             <scm>
               <connection>scm:git:https://github.com/example/test.git</connection>
               <developerConnection>scm:git:https://github.com/example/test.git</developerConnection>
-              <url>https://github.com/example/test.git</url>
+              <url>https://github.com/example/test</url>
             </scm>
             """.trimIndent(),
         )
@@ -473,7 +473,7 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 scm {
-                    url = "https://github-custom.com/example/test.git"
+                    url = "https://github-custom.com/example/test"
                     connection = "scm:git:https://github-custom.com/example/test.git"
                     developerConnection = "scm:git:https://github-custom.com/example/test.git"
                 }
@@ -485,7 +485,7 @@ internal class IntegrationWithMavenPublishTest {
             <scm>
               <connection>scm:git:https://github-custom.com/example/test.git</connection>
               <developerConnection>scm:git:https://github-custom.com/example/test.git</developerConnection>
-              <url>https://github-custom.com/example/test.git</url>
+              <url>https://github-custom.com/example/test</url>
             </scm>
             """.trimIndent(),
         )
@@ -506,7 +506,7 @@ internal class IntegrationWithMavenPublishTest {
             <scm>
               <connection>scm:git:https://github.com/example/test.git</connection>
               <developerConnection>scm:git:https://github.com/example/test.git</developerConnection>
-              <url>https://github.com/example/test.git</url>
+              <url>https://github.com/example/test</url>
             </scm>
             <issueManagement>
               <system>GitHub Issues</system>
@@ -535,7 +535,7 @@ internal class IntegrationWithMavenPublishTest {
             <scm>
               <connection>scm:git:https://github.com/example/test.git</connection>
               <developerConnection>scm:git:https://github.com/example/test.git</developerConnection>
-              <url>https://github.com/example/test.git</url>
+              <url>https://github.com/example/test</url>
             </scm>
             <issueManagement>
               <system>GitHub Custom Issues</system>
@@ -595,7 +595,7 @@ internal class IntegrationWithMavenPublishTest {
             <scm>
               <connection>scm:git:https://github.com/example/test.git</connection>
               <developerConnection>scm:git:https://github.com/example/test.git</developerConnection>
-              <url>https://github.com/example/test.git</url>
+              <url>https://github.com/example/test</url>
             </scm>
             <issueManagement>
               <system>GitHub Issues</system>

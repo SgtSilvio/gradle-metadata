@@ -120,7 +120,7 @@ internal class ConfigurationCacheTest {
               <scm>
                 <connection>scm:git:https://github.com/example/test.git</connection>
                 <developerConnection>scm:git:https://github.com/example/test.git</developerConnection>
-                <url>https://github.com/example/test.git</url>
+                <url>https://github.com/example/test</url>
               </scm>
               <issueManagement>
                 <system>GitHub Issues</system>

@@ -392,7 +392,7 @@ class IntegrationWithBndBuilderTest {
             version = "1.2.3"
             metadata {
                 scm {
-                    url = "https://github.com/example/test.git"
+                    url = "https://github.com/example/test"
                     connection = "scm:git:https://github.com/example/test.git"
                     developerConnection = "scm:git:https://github.com/example/test.git"
                 }
@@ -424,7 +424,7 @@ class IntegrationWithBndBuilderTest {
                 )
                 assertEquals("test", attributes["Bundle-Name"])
                 assertEquals(
-                    "url=\"https://github.com/example/test.git\";connection=\"scm:git:https://github.com/example/test.git\";developerConnection=\"scm:git:https://github.com/example/test.git\"",
+                    "url=\"https://github.com/example/test\";connection=\"scm:git:https://github.com/example/test.git\";developerConnection=\"scm:git:https://github.com/example/test.git\"",
                     attributes["Bundle-SCM"],
                 )
                 assertEquals("test", attributes["Bundle-SymbolicName"])
@@ -478,7 +478,7 @@ class IntegrationWithBndBuilderTest {
                 )
                 assertEquals("test", attributes["Bundle-Name"])
                 assertEquals(
-                    "url=\"https://github.com/example/test.git\";connection=\"scm:git:https://github.com/example/test.git\";developerConnection=\"scm:git:https://github.com/example/test.git\"",
+                    "url=\"https://github.com/example/test\";connection=\"scm:git:https://github.com/example/test.git\";developerConnection=\"scm:git:https://github.com/example/test.git\"",
                     attributes["Bundle-SCM"],
                 )
                 assertEquals("test", attributes["Bundle-SymbolicName"])
@@ -535,7 +535,7 @@ class IntegrationWithBndBuilderTest {
                 )
                 assertEquals("test", attributes["Bundle-Name"])
                 assertEquals(
-                    "url=\"https://github.com/example-custom/test-custom.git\";connection=\"scm:git:https://github.com/example-custom/test-custom.git\";developerConnection=\"scm:git:https://github.com/example-custom/test-custom.git\"",
+                    "url=\"https://github.com/example-custom/test-custom\";connection=\"scm:git:https://github.com/example-custom/test-custom.git\";developerConnection=\"scm:git:https://github.com/example-custom/test-custom.git\"",
                     attributes["Bundle-SCM"],
                 )
                 assertEquals("test", attributes["Bundle-SymbolicName"])
@@ -561,7 +561,7 @@ class IntegrationWithBndBuilderTest {
             version = "1.2.3"
             metadata {
                 scm {
-                    url = "https://github-custom.com/example/test.git"
+                    url = "https://github-custom.com/example/test"
                     connection = "scm:git:https://github-custom.com/example/test.git"
                     developerConnection = "scm:git:https://github-custom.com/example/test.git"
                 }
@@ -594,7 +594,7 @@ class IntegrationWithBndBuilderTest {
                 )
                 assertEquals("test", attributes["Bundle-Name"])
                 assertEquals(
-                    "url=\"https://github-custom.com/example/test.git\";connection=\"scm:git:https://github-custom.com/example/test.git\";developerConnection=\"scm:git:https://github-custom.com/example/test.git\"",
+                    "url=\"https://github-custom.com/example/test\";connection=\"scm:git:https://github-custom.com/example/test.git\";developerConnection=\"scm:git:https://github-custom.com/example/test.git\"",
                     attributes["Bundle-SCM"],
                 )
                 assertEquals("test", attributes["Bundle-SymbolicName"])
@@ -671,7 +671,7 @@ class IntegrationWithBndBuilderTest {
                 )
                 assertEquals("Test", attributes["Bundle-Name"])
                 assertEquals(
-                    "url=\"https://github.com/example/test.git\";connection=\"scm:git:https://github.com/example/test.git\";developerConnection=\"scm:git:https://github.com/example/test.git\"",
+                    "url=\"https://github.com/example/test\";connection=\"scm:git:https://github.com/example/test.git\";developerConnection=\"scm:git:https://github.com/example/test.git\"",
                     attributes["Bundle-SCM"],
                 )
                 assertEquals("org.example.test", attributes["Bundle-SymbolicName"])

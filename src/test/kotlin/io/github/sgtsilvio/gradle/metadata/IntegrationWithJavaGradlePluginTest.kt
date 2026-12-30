@@ -88,7 +88,7 @@ internal class IntegrationWithJavaGradlePluginTest {
             properties.load(it)
         }
         assertEquals("https://www.example.org/test", properties["website"])
-        assertEquals("https://github.com/example/test.git", properties["vcsUrl"])
+        assertEquals("https://github.com/example/test", properties["vcsUrl"])
         assertEquals("Test", properties["plugins.test.displayName"])
         assertEquals("Test is a generic gradle plugin provided by Example Org", properties["plugins.test.description"])
         assertEquals("Test", properties["plugins.test2.displayName"])
