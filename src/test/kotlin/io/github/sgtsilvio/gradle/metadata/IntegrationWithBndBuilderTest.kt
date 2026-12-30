@@ -264,6 +264,170 @@ class IntegrationWithBndBuilderTest {
     }
 
     @Test
+    fun whenOnlyLicenseShortNameSet_thenOnlyLicenseInJarManifest(@TempDir projectDir: File) {
+        projectDir.resolve("settings.gradle.kts").writeText(
+            """
+            rootProject.name = "test"
+            """.trimIndent()
+        )
+        projectDir.resolve("build.gradle.kts").writeText(
+            """
+            plugins {
+                id("biz.aQute.bnd.builder") version "7.5.0"
+                id("io.github.sgtsilvio.gradle.metadata")
+            }
+            group = "org.example"
+            version = "1.2.3"
+            metadata {
+                license {
+                    shortName = "Apache-2.0"
+                }
+            }
+            """.trimIndent()
+        )
+
+        val result = GradleRunner.create()
+            .withProjectDir(projectDir)
+            .withArguments("jar", "--init-script", System.getProperty("pluginTestInitScript"))
+            .build()
+
+        assertEquals(TaskOutcome.SUCCESS, result.task(":jar")?.outcome)
+        projectDir.resolve("build/libs/test-1.2.3.jar").inputStream().use { fis ->
+            JarInputStream(fis).use { jis ->
+                val attributes = jis.manifest.mainAttributes.mapKeys { it.key.toString() }
+                assertEquals(
+                    setOf(
+                        "Manifest-Version",
+                        "Bundle-License",
+                        "Bundle-ManifestVersion",
+                        "Bundle-Name",
+                        "Bundle-SymbolicName",
+                        "Bundle-Version",
+                        "Created-By",
+                        "Tool",
+                    ),
+                    attributes.keys,
+                )
+                assertEquals("Apache-2.0", attributes["Bundle-License"])
+                assertEquals("test", attributes["Bundle-Name"])
+                assertEquals("test", attributes["Bundle-SymbolicName"])
+                assertEquals("1.2.3", attributes["Bundle-Version"])
+            }
+        }
+    }
+
+    @Test
+    fun whenOnlyLicenseShortAndFullNameSet_thenOnlyLicenseInJarManifest(@TempDir projectDir: File) {
+        projectDir.resolve("settings.gradle.kts").writeText(
+            """
+            rootProject.name = "test"
+            """.trimIndent()
+        )
+        projectDir.resolve("build.gradle.kts").writeText(
+            """
+            plugins {
+                id("biz.aQute.bnd.builder") version "7.5.0"
+                id("io.github.sgtsilvio.gradle.metadata")
+            }
+            group = "org.example"
+            version = "1.2.3"
+            metadata {
+                license {
+                    shortName = "Apache-2.0"
+                    fullName = "Apache License 2.0"
+                }
+            }
+            """.trimIndent()
+        )
+
+        val result = GradleRunner.create()
+            .withProjectDir(projectDir)
+            .withArguments("jar", "--init-script", System.getProperty("pluginTestInitScript"))
+            .build()
+
+        assertEquals(TaskOutcome.SUCCESS, result.task(":jar")?.outcome)
+        projectDir.resolve("build/libs/test-1.2.3.jar").inputStream().use { fis ->
+            JarInputStream(fis).use { jis ->
+                val attributes = jis.manifest.mainAttributes.mapKeys { it.key.toString() }
+                assertEquals(
+                    setOf(
+                        "Manifest-Version",
+                        "Bundle-License",
+                        "Bundle-ManifestVersion",
+                        "Bundle-Name",
+                        "Bundle-SymbolicName",
+                        "Bundle-Version",
+                        "Created-By",
+                        "Tool",
+                    ),
+                    attributes.keys,
+                )
+                assertEquals("Apache-2.0;description=\"Apache License 2.0\"", attributes["Bundle-License"])
+                assertEquals("test", attributes["Bundle-Name"])
+                assertEquals("test", attributes["Bundle-SymbolicName"])
+                assertEquals("1.2.3", attributes["Bundle-Version"])
+            }
+        }
+    }
+
+    @Test
+    fun whenOnlyLicenseShortNameAndUrlSet_thenOnlyLicenseInJarManifest(@TempDir projectDir: File) {
+        projectDir.resolve("settings.gradle.kts").writeText(
+            """
+            rootProject.name = "test"
+            """.trimIndent()
+        )
+        projectDir.resolve("build.gradle.kts").writeText(
+            """
+            plugins {
+                id("biz.aQute.bnd.builder") version "7.5.0"
+                id("io.github.sgtsilvio.gradle.metadata")
+            }
+            group = "org.example"
+            version = "1.2.3"
+            metadata {
+                license {
+                    shortName = "Apache-2.0"
+                    url = "https://spdx.org/licenses/Apache-2.0.html"
+                }
+            }
+            """.trimIndent()
+        )
+
+        val result = GradleRunner.create()
+            .withProjectDir(projectDir)
+            .withArguments("jar", "--init-script", System.getProperty("pluginTestInitScript"))
+            .build()
+
+        assertEquals(TaskOutcome.SUCCESS, result.task(":jar")?.outcome)
+        projectDir.resolve("build/libs/test-1.2.3.jar").inputStream().use { fis ->
+            JarInputStream(fis).use { jis ->
+                val attributes = jis.manifest.mainAttributes.mapKeys { it.key.toString() }
+                assertEquals(
+                    setOf(
+                        "Manifest-Version",
+                        "Bundle-License",
+                        "Bundle-ManifestVersion",
+                        "Bundle-Name",
+                        "Bundle-SymbolicName",
+                        "Bundle-Version",
+                        "Created-By",
+                        "Tool",
+                    ),
+                    attributes.keys,
+                )
+                assertEquals(
+                    "Apache-2.0;link=\"https://spdx.org/licenses/Apache-2.0.html\"",
+                    attributes["Bundle-License"],
+                )
+                assertEquals("test", attributes["Bundle-Name"])
+                assertEquals("test", attributes["Bundle-SymbolicName"])
+                assertEquals("1.2.3", attributes["Bundle-Version"])
+            }
+        }
+    }
+
+    @Test
     fun whenOnlyLicenseApacheSet_thenOnlyLicenseInJarManifest(@TempDir projectDir: File) {
         projectDir.resolve("settings.gradle.kts").writeText(
             """

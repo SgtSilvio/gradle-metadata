@@ -14,8 +14,16 @@ internal fun setBndMetadata(project: Project, metadata: MetadataExtensionImpl) {
             bnd(metadata.moduleName.map { moduleName -> "Bundle-SymbolicName=$moduleName" }.orElse(""))
             metadata.organization.whenPresent { bnd(name.map { name -> "Bundle-Vendor=$name" }.orElse("")) }
             metadata.license.whenPresent {
-                bnd(shortName.zip(fullName, url) { shortName, fullName, url ->
-                    "Bundle-License=$shortName;description=\"$fullName\";link=\"$url\""
+                bnd(shortName.zip(fullName.optional(), url.optional()) { shortName, fullName, url ->
+                    buildString {
+                        append("Bundle-License=$shortName")
+                        if (fullName.isPresent) {
+                            append(";description=\"${fullName.get()}\"")
+                        }
+                        if (url.isPresent) {
+                            append(";link=\"${url.get()}\"")
+                        }
+                    }
                 }.orElse(""))
             }
             bnd(metadata.docUrl.map { docUrl -> "Bundle-DocURL=$docUrl" }.orElse(""))
