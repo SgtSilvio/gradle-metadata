@@ -12,7 +12,7 @@ internal fun setBndMetadata(project: Project, metadata: MetadataExtensionImpl) {
             bnd(metadata.description.map { description -> "Bundle-Description=$description" }.orElse(""))
             bnd(metadata.moduleName.map { moduleName -> "Automatic-Module-Name=$moduleName" }.orElse(""))
             bnd(metadata.moduleName.map { moduleName -> "Bundle-SymbolicName=$moduleName" }.orElse(""))
-            metadata.organization.whenPresent { bnd(name.map { name -> "Bundle-Vendor=$name}" }.orElse("")) }
+            metadata.organization.whenPresent { bnd(name.map { name -> "Bundle-Vendor=$name" }.orElse("")) }
             metadata.license.whenPresent {
                 bnd(shortName.zip(fullName, url) { shortName, fullName, url ->
                     "Bundle-License=$shortName;description=\"$fullName\";link=\"$url\""
