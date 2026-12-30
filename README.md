@@ -52,6 +52,6 @@ metadata {
 ## Integration with Other Plugins
 
 - `maven-publish`: automatically configures pom metadata
-- `biz.aQute.bnd.builder`: automatically configures meta-inf metadata
+- `biz.aQute.bnd.builder`: automatically configures jar manifest metadata
 - `java-gradle-plugin`: automatically configures Gradle plugin metadata
 - `org.jetbrains.kotlin.jvm`: automatically configures the module name (Kotlin Gradle plugin 1.9.0 or newer)

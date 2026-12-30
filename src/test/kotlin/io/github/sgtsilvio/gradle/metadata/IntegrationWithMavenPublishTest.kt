@@ -196,6 +196,27 @@ internal class IntegrationWithMavenPublishTest {
     }
 
     @Test
+    fun whenOnlyLicenseMitSet_thenOnlyLicenseInPom() {
+        test(
+            """
+            metadata {
+                license {
+                    mit()
+                }
+            }
+            """.trimIndent(),
+            """
+            <licenses>
+              <license>
+                <name>MIT</name>
+                <url>https://spdx.org/licenses/MIT.html</url>
+              </license>
+            </licenses>
+            """.trimIndent(),
+        )
+    }
+
+    @Test
     fun whenOnlyDeveloperIdSet_thenOnlyDeveloperIdInPom() {
         test(
             """
