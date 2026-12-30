@@ -27,17 +27,17 @@ internal class MinRequiredGradleVersionTest {
                 `maven-publish`
                 id("io.github.sgtsilvio.gradle.metadata")
             }
-            group = "com.example"
+            group = "org.example"
             version = "1.2.3"
             description = "Test is a generic library provided by Example Org"
             metadata {
-                moduleName.set("com.example.test")
+                moduleName.set("org.example.test")
                 readableName.set("Test")
-                url.set("www.example.com/test")
-                docUrl.set("docs.example.com/test")
+                url.set("https://www.example.org/test")
+                docUrl.set("https://docs.example.org/test")
                 organization {
                     name.set("Example Org")
-                    url.set("www.example.com")
+                    url.set("https://www.example.org")
                 }
                 license {
                     apache2()
@@ -45,7 +45,7 @@ internal class MinRequiredGradleVersionTest {
                 developers {
                     register("jdoe") {
                         fullName.set("John Doe")
-                        email.set("john.doe@example.com")
+                        email.set("john.doe@example.org")
                     }
                 }
                 github {
@@ -71,16 +71,16 @@ internal class MinRequiredGradleVersionTest {
             <project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
               <modelVersion>4.0.0</modelVersion>
-              <groupId>com.example</groupId>
+              <groupId>org.example</groupId>
               <artifactId>test</artifactId>
               <version>1.2.3</version>
               <packaging>pom</packaging>
               <name>Test</name>
               <description>Test is a generic library provided by Example Org</description>
-              <url>www.example.com/test</url>
+              <url>https://www.example.org/test</url>
               <organization>
                 <name>Example Org</name>
-                <url>www.example.com</url>
+                <url>https://www.example.org</url>
               </organization>
               <licenses>
                 <license>
@@ -92,7 +92,7 @@ internal class MinRequiredGradleVersionTest {
                 <developer>
                   <id>jdoe</id>
                   <name>John Doe</name>
-                  <email>john.doe@example.com</email>
+                  <email>john.doe@example.org</email>
                 </developer>
               </developers>
               <scm>

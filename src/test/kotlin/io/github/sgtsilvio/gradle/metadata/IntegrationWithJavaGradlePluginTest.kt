@@ -27,27 +27,27 @@ internal class IntegrationWithJavaGradlePluginTest {
                 `java-gradle-plugin`
                 id("io.github.sgtsilvio.gradle.metadata")
             }
-            group = "com.example"
+            group = "org.example"
             version = "1.2.3"
             metadata {
                 readableName = "Test"
                 description = "Test is a generic gradle plugin provided by Example Org"
-                url = "www.example.com/test"
+                url = "https://www.example.org/test"
                 github {}
             }
             gradlePlugin {
                 plugins {
                     create("test") {
-                        id = "com.example.test"
-                        implementationClass = "com.example.test.TestPlugin"
+                        id = "org.example.test"
+                        implementationClass = "org.example.test.TestPlugin"
                     }
                     create("test2") {
-                        id = "com.example.test2"
-                        implementationClass = "com.example.test.Test2Plugin"
+                        id = "org.example.test2"
+                        implementationClass = "org.example.test.Test2Plugin"
                     }
                     create("test3") {
-                        id = "com.example.test3"
-                        implementationClass = "com.example.test.Test3Plugin"
+                        id = "org.example.test3"
+                        implementationClass = "org.example.test.Test3Plugin"
                         displayName = "Test 3 (custom)"
                         description = "Test 3 description (custom)"
                     }
@@ -87,7 +87,7 @@ internal class IntegrationWithJavaGradlePluginTest {
         projectDir.resolve("gradle-plugin.properties").inputStream().use {
             properties.load(it)
         }
-        assertEquals("www.example.com/test", properties["website"])
+        assertEquals("https://www.example.org/test", properties["website"])
         assertEquals("https://github.com/example/test.git", properties["vcsUrl"])
         assertEquals("Test", properties["plugins.test.displayName"])
         assertEquals("Test is a generic gradle plugin provided by Example Org", properties["plugins.test.description"])

@@ -27,17 +27,17 @@ internal class ConfigurationCacheTest {
                 `maven-publish`
                 id("io.github.sgtsilvio.gradle.metadata")
             }
-            group = "com.example"
+            group = "org.example"
             version = "1.2.3"
             metadata {
-                moduleName = "com.example.test"
+                moduleName = "org.example.test"
                 readableName = "Test"
                 description = "Test is a generic library provided by Example Org"
-                url = "www.example.com/test"
-                docUrl = "docs.example.com/test"
+                url = "https://www.example.org/test"
+                docUrl = "https://docs.example.org/test"
                 organization {
                     name = "Example Org"
-                    url = "www.example.com"
+                    url = "https://www.example.org"
                 }
                 license {
                     apache2()
@@ -45,7 +45,7 @@ internal class ConfigurationCacheTest {
                 developers {
                     register("jdoe") {
                         fullName = "John Doe"
-                        email = "john.doe@example.com"
+                        email = "john.doe@example.org"
                     }
                 }
                 github {
@@ -93,16 +93,16 @@ internal class ConfigurationCacheTest {
             <project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
               <modelVersion>4.0.0</modelVersion>
-              <groupId>com.example</groupId>
+              <groupId>org.example</groupId>
               <artifactId>test</artifactId>
               <version>1.2.3</version>
               <packaging>pom</packaging>
               <name>Test</name>
               <description>Test is a generic library provided by Example Org</description>
-              <url>www.example.com/test</url>
+              <url>https://www.example.org/test</url>
               <organization>
                 <name>Example Org</name>
-                <url>www.example.com</url>
+                <url>https://www.example.org</url>
               </organization>
               <licenses>
                 <license>
@@ -114,7 +114,7 @@ internal class ConfigurationCacheTest {
                 <developer>
                   <id>jdoe</id>
                   <name>John Doe</name>
-                  <email>john.doe@example.com</email>
+                  <email>john.doe@example.org</email>
                 </developer>
               </developers>
               <scm>

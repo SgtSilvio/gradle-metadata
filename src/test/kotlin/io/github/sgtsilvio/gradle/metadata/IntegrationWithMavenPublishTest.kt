@@ -27,7 +27,7 @@ internal class IntegrationWithMavenPublishTest {
             |    `maven-publish`
             |    id("io.github.sgtsilvio.gradle.metadata")
             |}
-            |group = "com.example"
+            |group = "org.example"
             |version = "1.2.3"
             |$buildFileContent
             |publishing.publications.register<MavenPublication>("maven")
@@ -47,7 +47,7 @@ internal class IntegrationWithMavenPublishTest {
             |<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
             |    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
             |  <modelVersion>4.0.0</modelVersion>
-            |  <groupId>com.example</groupId>
+            |  <groupId>org.example</groupId>
             |  <artifactId>test</artifactId>
             |  <version>1.2.3</version>
             |  <packaging>pom</packaging>
@@ -89,11 +89,11 @@ internal class IntegrationWithMavenPublishTest {
         test(
             """
             metadata {
-                url = "www.example.com/test"
+                url = "https://www.example.org/test"
             }
             """.trimIndent(),
             """
-            <url>www.example.com/test</url>
+            <url>https://www.example.org/test</url>
             """.trimIndent(),
         )
     }
@@ -122,13 +122,13 @@ internal class IntegrationWithMavenPublishTest {
             """
             metadata {
                 organization {
-                    url = "www.example.com"
+                    url = "https://www.example.org"
                 }
             }
             """.trimIndent(),
             """
             <organization>
-              <url>www.example.com</url>
+              <url>https://www.example.org</url>
             </organization>
             """.trimIndent(),
         )
@@ -245,7 +245,7 @@ internal class IntegrationWithMavenPublishTest {
             metadata {
                 developers {
                     register("jdoe") {
-                        email = "john.doe@example.com"
+                        email = "john.doe@example.org"
                     }
                 }
             }
@@ -254,7 +254,7 @@ internal class IntegrationWithMavenPublishTest {
             <developers>
               <developer>
                 <id>jdoe</id>
-                <email>john.doe@example.com</email>
+                <email>john.doe@example.org</email>
               </developer>
             </developers>
             """.trimIndent(),
@@ -269,11 +269,11 @@ internal class IntegrationWithMavenPublishTest {
                 developers {
                     register("jdoe1") {
                         fullName = "John Doe1"
-                        email = "john.doe1@example.com"
+                        email = "john.doe1@example.org"
                     }
                     register("jdoe2") {
                         fullName = "John Doe2"
-                        email = "john.doe2@example.com"
+                        email = "john.doe2@example.org"
                     }
                 }
             }
@@ -283,12 +283,12 @@ internal class IntegrationWithMavenPublishTest {
               <developer>
                 <id>jdoe1</id>
                 <name>John Doe1</name>
-                <email>john.doe1@example.com</email>
+                <email>john.doe1@example.org</email>
               </developer>
               <developer>
                 <id>jdoe2</id>
                 <name>John Doe2</name>
-                <email>john.doe2@example.com</email>
+                <email>john.doe2@example.org</email>
               </developer>
             </developers>
             """.trimIndent(),
@@ -431,12 +431,12 @@ internal class IntegrationWithMavenPublishTest {
         test(
             """
             metadata {
-                url = "www.example.com/test"
+                url = "https://www.example.org/test"
                 github {}
             }
             """.trimIndent(),
             """
-            <url>www.example.com/test</url>
+            <url>https://www.example.org/test</url>
             <scm>
               <connection>scm:git:https://github.com/example/test.git</connection>
               <developerConnection>scm:git:https://github.com/example/test.git</developerConnection>
@@ -531,10 +531,10 @@ internal class IntegrationWithMavenPublishTest {
             metadata {
                 readableName = "Test"
                 description = "Test is a generic library provided by Example Org"
-                url = "www.example.com/test"
+                url = "https://www.example.org/test"
                 organization {
                     name = "Example Org"
-                    url = "www.example.com"
+                    url = "https://www.example.org"
                 }
                 license {
                     apache2()
@@ -542,7 +542,7 @@ internal class IntegrationWithMavenPublishTest {
                 developers {
                     register("jdoe") {
                         fullName = "John Doe"
-                        email = "john.doe@example.com"
+                        email = "john.doe@example.org"
                     }
                 }
                 github {
@@ -553,10 +553,10 @@ internal class IntegrationWithMavenPublishTest {
             """
             <name>Test</name>
             <description>Test is a generic library provided by Example Org</description>
-            <url>www.example.com/test</url>
+            <url>https://www.example.org/test</url>
             <organization>
               <name>Example Org</name>
-              <url>www.example.com</url>
+              <url>https://www.example.org</url>
             </organization>
             <licenses>
               <license>
@@ -568,7 +568,7 @@ internal class IntegrationWithMavenPublishTest {
               <developer>
                 <id>jdoe</id>
                 <name>John Doe</name>
-                <email>john.doe@example.com</email>
+                <email>john.doe@example.org</email>
               </developer>
             </developers>
             <scm>
