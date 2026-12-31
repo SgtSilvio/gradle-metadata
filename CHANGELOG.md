@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.0
+
+_2026-12-31_
+
+### 🌟 Features
+- Integration with Kotlin Gradle Plugin (`org.jetbrains.kotlin.jvm`): automatically configures the module name (Kotlin Gradle plugin 1.9.0 or newer)
+
+### ✨ Improvements
+- Improve convention for `scm.url`: GitHub URL without `.git`
+- Integration with `biz.aQute.bnd.builder`:
+  - Make individual bnd properties optional
+  - Improve `Bundle-License`: make `description` and `link` optional
+- Integration with `java-gradle-plugin`:
+  - Make `readableName` and `description` optional
+
+### 🐞 Bug fixes
+- Integration with `biz.aQute.bnd.builder`:
+  - Fix `Bundle-Vendor`: remove incorrectly added `}` character
+
+
 ## 0.7.0
 
 _2026-03-07_
